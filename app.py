@@ -9,13 +9,13 @@ st.set_page_config(
 )
 
 st.title("🤖 AI Task Assistant")
-st.write("Enter a task and let the AI handle it.")
+st.write("Give the AI a task and receive an answer.")
 
 @st.cache_resource
 def load_model():
     return pipeline(
-        "text2text-generation",
-        model="google/flan-t5-small"
+        "text-generation",
+        model="Qwen/Qwen2.5-0.5B-Instruct"
     )
 
 task = st.text_area(
@@ -25,22 +25,27 @@ task = st.text_area(
 
 if st.button("Generate Response"):
     if task.strip():
-        with st.spinner("AI is thinking..."):
-            try:
+        try:
+            with st.spinner("AI is thinking..."):
                 ai = load_model()
+
                 result = ai(
-                    task,
-                    max_new_tokens=200
+                    [{"role": "user", "content": task}],
+                    max_new_tokens=250,
+                    do_sample=True,
+                    temperature=0.7
                 )
+
+                answer = result[0]["generated_text"][-1]["content"]
 
                 st.success("Task completed!")
                 st.subheader("AI Response")
-                st.write(result[0]["generated_text"])
+                st.write(answer)
 
-            except Exception as e:
-                st.error(f"Error: {e}")
+        except Exception as e:
+            st.error(f"Error: {e}")
     else:
-        st.warning("Please enter a task first.")
+        st.warning("Please enter a task.")
 
 st.divider()
-st.caption("Powered by Google FLAN-T5")
+st.caption("Powered by Qwen 2.5 0.5B")
