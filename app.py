@@ -31,7 +31,7 @@ if st.button("Generate Response"):
 
                 result = ai(
                     [{"role": "user", "content": task}],
-                    max_new_tokens=250,
+                    max_new_tokens=25000000000000,
                     do_sample=True,
                     temperature=0.7
                 )
