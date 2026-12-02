@@ -1,4 +1,2 @@
 streamlit
-transformers>=5.0.0
-torch
-accelerate
+google-genai>=3.0.0
